@@ -1,0 +1,1388 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تصميم معماري - قطعة أرض 500م² - مدينة العبور الجديدة</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap');
+  :root{--navy:#0d1b2a;--accent:#c0922f;--gold:#d4a017;--white:#fff;--gray:#8a8a8a;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Cairo',sans-serif;background:var(--navy);color:var(--white);direction:rtl;}
+  .header{background:linear-gradient(135deg,#0d1b2a,#1b4f72);border-bottom:3px solid var(--accent);position:relative;overflow:hidden;}
+  .header::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:repeating-linear-gradient(45deg,transparent,transparent 20px,rgba(192,146,47,.04) 20px,rgba(192,146,47,.04) 40px);}
+  .header-inner{position:relative;z-index:1;padding:28px 40px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px;}
+  .logo-area{display:flex;align-items:center;gap:15px;}
+  .logo-icon{width:56px;height:56px;border:2px solid var(--accent);display:flex;align-items:center;justify-content:center;font-size:26px;}
+  .header h1{font-size:21px;font-weight:900;line-height:1.3;}
+  .header h1 span{color:var(--accent);display:block;font-size:13px;font-weight:400;}
+  .header-meta p{font-size:12px;color:rgba(255,255,255,.75);line-height:2.1;}
+  .header-meta strong{color:var(--accent);}
+  .nav-tabs{background:#111e2d;display:flex;overflow-x:auto;border-bottom:2px solid var(--accent);scrollbar-width:thin;}
+  .tab-btn{padding:13px 20px;background:none;border:none;color:rgba(255,255,255,.6);font-family:'Cairo',sans-serif;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;border-bottom:3px solid transparent;transition:all .3s;position:relative;top:2px;}
+  .tab-btn:hover{color:#fff;background:rgba(255,255,255,.05);}
+  .tab-btn.active{color:var(--accent);border-bottom-color:var(--accent);background:rgba(192,146,47,.08);}
+  .main{padding:28px 18px;max-width:1400px;margin:0 auto;}
+  .section{display:none;animation:fadeIn .4s ease;}
+  .section.active{display:block;}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+  .sec-header{display:flex;align-items:center;gap:14px;margin-bottom:22px;padding-bottom:14px;border-bottom:1px solid rgba(192,146,47,.3);}
+  .sec-header h2{font-size:19px;font-weight:700;}
+  .sec-badge{background:var(--accent);color:var(--navy);padding:4px 12px;font-size:11px;font-weight:700;border-radius:20px;}
+  .drawing-wrap{background:#f4f1eb;border-radius:4px;padding:16px;overflow-x:auto;margin-bottom:18px;border:2px solid rgba(192,146,47,.3);}
+  .drawing-wrap canvas{display:block;margin:0 auto;}
+  .info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-bottom:22px;}
+  .info-card{background:rgba(255,255,255,.05);border:1px solid rgba(192,146,47,.2);border-radius:4px;padding:14px;}
+  .info-card h4{font-size:11px;color:var(--accent);text-transform:uppercase;letter-spacing:1px;margin-bottom:5px;}
+  .info-card p{font-size:15px;font-weight:700;}
+  .info-card small{font-size:11px;color:var(--gray);display:block;margin-top:3px;}
+  .legend{display:flex;flex-wrap:wrap;gap:10px;padding:12px;background:rgba(0,0,0,.3);border-radius:4px;margin-top:14px;}
+  .legend-item{display:flex;align-items:center;gap:6px;font-size:12px;}
+  .legend-color{width:18px;height:18px;border:1px solid rgba(0,0,0,.3);border-radius:2px;flex-shrink:0;}
+  .notes-box{background:rgba(192,146,47,.1);border-right:3px solid var(--accent);padding:14px 17px;border-radius:4px;margin-top:14px;}
+  .notes-box h4{font-size:13px;color:var(--accent);margin-bottom:8px;}
+  .notes-box li{font-size:12px;color:rgba(255,255,255,.85);padding:3px 0 3px 0;padding-right:16px;position:relative;line-height:1.7;list-style:none;}
+  .notes-box li::before{content:'▸';position:absolute;right:0;color:var(--accent);}
+  .req-table{width:100%;border-collapse:collapse;font-size:13px;margin-top:14px;}
+  .req-table th{background:var(--accent);color:var(--navy);padding:10px 14px;font-weight:700;}
+  .req-table td{padding:9px 14px;border-bottom:1px solid rgba(255,255,255,.1);}
+  .req-table tr:nth-child(even) td{background:rgba(255,255,255,.04);}
+  .req-table .val{color:var(--gold);font-weight:700;}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+  @media(max-width:768px){.two-col{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-inner">
+    <div class="logo-area">
+      <div class="logo-icon">🏗</div>
+      <div>
+        <h1>تصميم معماري متكامل<span>قطعة أرض 500م² | مدينة العبور الجديدة | أرضي + دورين متكررين</span></h1>
+      </div>
+    </div>
+    <div class="header-meta">
+      <p><strong>مساحة الأرض:</strong> 500 م² (20م × 25م) &nbsp;|&nbsp; <strong>عدد الشقق:</strong> 2 شقة / دور &nbsp;|&nbsp; <strong>الأدوار:</strong> أرضي + أول + ثاني</p>
+      <p><strong>الاشتراطات:</strong> جهاز مدينة العبور الجديدة &nbsp;|&nbsp; <strong>نسبة البناء:</strong> 60% &nbsp;|&nbsp; <strong>الارتفاع الإجمالي:</strong> 10.50م</p>
+    </div>
+  </div>
+</div>
+
+<div class="nav-tabs">
+  <button class="tab-btn active" onclick="showTab('requirements',this)">📋 الاشتراطات</button>
+  <button class="tab-btn" onclick="showTab('siteplan',this)">🗺 المخطط العام</button>
+  <button class="tab-btn" onclick="showTab('ground',this)">🏠 الدور الأرضي</button>
+  <button class="tab-btn" onclick="showTab('first',this)">🏢 الدور الأول</button>
+  <button class="tab-btn" onclick="showTab('second',this)">🏢 الدور الثاني</button>
+  <button class="tab-btn" onclick="showTab('facade',this)">🏛 الواجهة</button>
+  <button class="tab-btn" onclick="showTab('section',this)">✂ القطاعات</button>
+  <button class="tab-btn" onclick="showTab('apt-layout',this)">🛋 نموذج الشقة</button>
+</div>
+
+<div class="main">
+
+<!-- REQUIREMENTS -->
+<div id="requirements" class="section active">
+  <div class="sec-header"><h2>اشتراطات البناء - مدينة العبور الجديدة</h2><span class="sec-badge">المرجع الرسمي</span></div>
+  <div class="info-grid">
+    <div class="info-card"><h4>مساحة الأرض</h4><p>500 م²</p><small>20م × 25م</small></div>
+    <div class="info-card"><h4>نسبة البناء</h4><p>60%</p><small>300 م² مبنى / دور</small></div>
+    <div class="info-card"><h4>عدد الأدوار</h4><p>أرضي + 2 متكرر</p><small>إجمالي 3 أدوار</small></div>
+    <div class="info-card"><h4>الارتداد الأمامي</h4><p>4 متر</p><small>من حد الشارع</small></div>
+    <div class="info-card"><h4>الارتداد الخلفي</h4><p>3 متر</p><small>فناء خلفي</small></div>
+    <div class="info-card"><h4>الارتداد الجانبي</h4><p>2 متر كل جانب</p><small>أو صفر مع الجار</small></div>
+    <div class="info-card"><h4>ارتفاع الدور</h4><p>3 م صافي</p><small>إجمالي ~10.5م</small></div>
+    <div class="info-card"><h4>مساحة الشقة</h4><p>~130 م²</p><small>شقتين / دور</small></div>
+  </div>
+  <table class="req-table">
+    <tr><th>البند</th><th>القيمة المقررة</th><th>التطبيق على المشروع</th></tr>
+    <tr><td>مساحة الأرض</td><td class="val">500 م²</td><td>20م عرض × 25م عمق</td></tr>
+    <tr><td>نسبة البناء القصوى</td><td class="val">60%</td><td>300 م² مبنى لكل دور</td></tr>
+    <tr><td>الارتداد الأمامي</td><td class="val">4 م</td><td>4م من الشارع الرئيسي</td></tr>
+    <tr><td>الارتداد الخلفي</td><td class="val">3 م</td><td>فناء خلفي 3م × 14م</td></tr>
+    <tr><td>الارتداد الجانبي</td><td class="val">2 م</td><td>2م يمين + صفر يسار (مع جار)</td></tr>
+    <tr><td>الحد الأقصى للأدوار</td><td class="val">أرضي + 2 دور</td><td>3 أدوار مسكونة</td></tr>
+    <tr><td>ارتفاع الدور الصافي</td><td class="val">3.00 م</td><td>3م + 0.3م بلاطة = 3.3م</td></tr>
+    <tr><td>الارتفاع الإجمالي</td><td class="val">~10.5 م</td><td>10.5م حتى سقف الدور الثاني</td></tr>
+    <tr><td>غرفة سطح/خدمات</td><td class="val">50% من الدور الأخير</td><td>150 م² حد أقصى</td></tr>
+    <tr><td>جراج سيارات</td><td class="val">موقف لكل وحدة</td><td>جراجان في الارتداد الأمامي</td></tr>
+  </table>
+  <div class="notes-box"><h4>مفتاح رموز المخططات:</h4><ul>
+    <li>الباب: قوس ربع دائرة يمثل مسار فتح الباب + خط الباب نفسه</li>
+    <li>الشباك: خطان متوازيان على الحائط يمثلان إطار الشباك</li>
+    <li>السلم: مستطيل به خطوط أفقية متوازية (الدرجات) + سهم الصعود</li>
+    <li>الأسانسير: مستطيل مع خط قطري + رمز (A) في المنتصف</li>
+    <li>الجدران الخارجية: حائط سميك 25سم باللون الداكن</li>
+    <li>الجدران الداخلية: حائط 12سم باللون الرمادي</li>
+  </ul></div>
+</div>
+
+<!-- SITE PLAN -->
+<div id="siteplan" class="section">
+  <div class="sec-header"><h2>مخطط الموقع العام</h2><span class="sec-badge">Site Plan 1:200</span></div>
+  <div class="drawing-wrap"><canvas id="sitePlanCanvas" width="820" height="680"></canvas></div>
+  <div class="legend">
+    <div class="legend-item"><div class="legend-color" style="background:#2c3e50"></div><span>مبنى مقترح</span></div>
+    <div class="legend-item"><div class="legend-color" style="background:#7dcea0"></div><span>مساحة خضراء</span></div>
+    <div class="legend-item"><div class="legend-color" style="background:#f9e79f"></div><span>جراج / موقف سيارات</span></div>
+    <div class="legend-item"><div class="legend-color" style="background:#c8c8c8"></div><span>شارع / رصيف</span></div>
+    <div class="legend-item"><div class="legend-color" style="background:#e74c3c"></div><span>مدخل المبنى</span></div>
+  </div>
+</div>
+
+<!-- GROUND FLOOR -->
+<div id="ground" class="section">
+  <div class="sec-header"><h2>مسقط الدور الأرضي</h2><span class="sec-badge">Ground Floor 1:100</span></div>
+  <div class="info-grid">
+    <div class="info-card"><h4>مساحة المبنى</h4><p>300 م²</p><small>بهو مشترك + شقتان</small></div>
+    <div class="info-card"><h4>شقة 1</h4><p>~130 م²</p><small>3 غرف نوم + معيشة</small></div>
+    <div class="info-card"><h4>شقة 2</h4><p>~130 م²</p><small>3 غرف نوم + معيشة</small></div>
+    <div class="info-card"><h4>بهو + خدمات</h4><p>~40 م²</p><small>سلم + مصعد + مدخل</small></div>
+  </div>
+  <div class="drawing-wrap"><canvas id="groundCanvas" width="980" height="820"></canvas></div>
+  <div class="legend">
+    <div class="legend-item"><div class="legend-color" style="background:#d4e6f1"></div><span>زون المدخل</span></div>
+    <div class="legend-item"><div class="legend-color" style="background:#fef9e7"></div><span>زون المعيشة</span></div>
+    <div class="legend-item"><div class="legend-color" style="background:#eafaf1"></div><span>زون غرف النوم</span></div>
+    <div class="legend-item"><div class="legend-color" style="background:#fde8d8"></div><span>حمامات</span></div>
+    <div class="legend-item"><div class="legend-color" style="background:#f5eef8"></div><span>مطبخ</span></div>
+    <div class="legend-item"><div class="legend-color" style="background:#eaecee"></div><span>ممر / طرقة</span></div>
+    <div class="legend-item"><div class="legend-color" style="background:#5d6d7e"></div><span>سلم + مصعد</span></div>
+    <div class="legend-item"><div class="legend-color" style="background:#5d4e8a"></div><span>باب</span></div>
+    <div class="legend-item"><div class="legend-color" style="background:#1a7abf"></div><span>شباك</span></div>
+  </div>
+  <div class="notes-box"><h4>توضيح الأبواب والشبابيك - الدور الأرضي:</h4><ul>
+    <li>باب المبنى الرئيسي: مزدوج عرض 1.60م في منتصف الواجهة الشمالية</li>
+    <li>باب كل شقة: عرض 0.90م يفتح للداخل من بسطة السلم</li>
+    <li>أبواب غرف النوم: عرض 0.90م تفتح للداخل</li>
+    <li>أبواب الحمامات: عرض 0.70م تفتح للداخل</li>
+    <li>شبابيك المعيشة الأمامية: عرض 1.60م ارتفاع 1.40م</li>
+    <li>شبابيك غرف النوم الخلفية: عرض 1.20م ارتفاع 1.20م</li>
+    <li>شبابيك المطبخ والحمام: عرض 0.80م على المناور</li>
+    <li>السلم: 14 درجة ارتفاع كل درجة 21سم × عمق 28سم</li>
+    <li>الأسانسير: قفص 1.10م × 1.40م يسع 6 أشخاص</li>
+  </ul></div>
+</div>
+
+<!-- FIRST FLOOR -->
+<div id="first" class="section">
+  <div class="sec-header"><h2>مسقط الدور الأول</h2><span class="sec-badge">First Floor 1:100</span></div>
+  <div class="drawing-wrap"><canvas id="firstCanvas" width="980" height="820"></canvas></div>
+  <div class="notes-box"><h4>الدور الأول - دور متكرر:</h4><ul>
+    <li>نفس توزيع أبواب وشبابيك الدور الأرضي تماماً</li>
+    <li>إضافة شرفة أمامية من المعيشة: باب شرفة زجاجي عرض 1.20م</li>
+    <li>بلكونة خلفية من غرف النوم: باب شرفة عرض 1.00م</li>
+    <li>الوصول من بسطة السلم في المنتصف</li>
+  </ul></div>
+</div>
+
+<!-- SECOND FLOOR -->
+<div id="second" class="section">
+  <div class="sec-header"><h2>مسقط الدور الثاني</h2><span class="sec-badge">Second Floor 1:100</span></div>
+  <div class="drawing-wrap"><canvas id="secondCanvas" width="980" height="820"></canvas></div>
+  <div class="notes-box"><h4>الدور الثاني - دور متكرر:</h4><ul>
+    <li>نفس توزيع الدور الأول مع إضافة سلم السطح من بسطة السلم المشتركة</li>
+    <li>باب سطح: عرض 0.90م يؤدي لغرفة الخدمات العلوية</li>
+    <li>غرفة الخدمات العلوية 150م² بها شباكان للتهوية</li>
+  </ul></div>
+</div>
+
+<!-- FACADE -->
+<div id="facade" class="section">
+  <div class="sec-header"><h2>الواجهة الأمامية الشمالية</h2><span class="sec-badge">North Elevation 1:100</span></div>
+  <div class="drawing-wrap"><canvas id="facadeCanvas" width="980" height="600"></canvas></div>
+  <div class="notes-box"><h4>وصف الواجهة:</h4><ul>
+    <li>الارتفاع الإجمالي: 10.50م (3 أدوار × 3.30م) + غرفة خدمات 3م</li>
+    <li>5 شبابيك بكل دور: معيشة (كبيرة 1.60م) + غرف نوم (1.20م)</li>
+    <li>شرفتان بكل دور (الأول والثاني) مع درابزين معدني</li>
+    <li>مدخل رئيسي مزدوج في المنتصف مع ظلة خرسانية</li>
+  </ul></div>
+</div>
+
+<!-- SECTIONS -->
+<div id="section" class="section">
+  <div class="sec-header"><h2>القطاعات الرأسية</h2><span class="sec-badge">Sections 1:100</span></div>
+  <div class="two-col">
+    <div><p style="font-size:13px;color:var(--accent);margin-bottom:10px;text-align:center">قطاع A-A عرضي (شمال↔جنوب)</p>
+      <div class="drawing-wrap"><canvas id="sectionAACanvas" width="450" height="560"></canvas></div></div>
+    <div><p style="font-size:13px;color:var(--accent);margin-bottom:10px;text-align:center">قطاع B-B طولي (شرق↔غرب)</p>
+      <div class="drawing-wrap"><canvas id="sectionBBCanvas" width="450" height="560"></canvas></div></div>
+  </div>
+  <div class="notes-box"><h4>تفاصيل القطاعات:</h4><ul>
+    <li>ارتفاع كل دور صافي 3.00م + بلاطة 0.30م = 3.30م</li>
+    <li>يظهر السلم والأسانسير في القطاع الطولي B-B</li>
+    <li>يظهر توزيع الغرف والفتحات في القطاع العرضي A-A</li>
+    <li>جدار خارجي: طوب 25سم + عزل حراري + تشطيب واجهة</li>
+  </ul></div>
+</div>
+
+<!-- APT DETAIL -->
+<div id="apt-layout" class="section">
+  <div class="sec-header"><h2>نموذج الشقة التفصيلي مع الأبواب والشبابيك</h2><span class="sec-badge">Unit Detail 1:75</span></div>
+  <div class="drawing-wrap"><canvas id="aptCanvas" width="980" height="720"></canvas></div>
+  <div class="info-grid">
+    <div class="info-card"><h4>زون المدخل</h4><p>15 م²</p><small>ريسبشن + دورة مياه</small></div>
+    <div class="info-card"><h4>زون المعيشة</h4><p>55 م²</p><small>صالة + سفرة + مطبخ</small></div>
+    <div class="info-card"><h4>زون النوم</h4><p>60 م²</p><small>3 غرف + 2 حمام + ممر</small></div>
+    <div class="info-card"><h4>الإجمالي</h4><p>~130 م²</p><small>صافي مبنى</small></div>
+  </div>
+  <div class="notes-box"><h4>تفاصيل الأبواب والشبابيك في الشقة:</h4><ul>
+    <li>باب الشقة الرئيسي: 0.90م × 2.10م يفتح للداخل + إطار جهة البسطة</li>
+    <li>باب الريسبشن ← المعيشة: 0.90م مفتوح (بدون باب) للتدفق الحر</li>
+    <li>باب المعيشة ← ممر النوم: 0.90م × 2.10م باب نجارة خشبي</li>
+    <li>أبواب غرف النوم الثلاثة: 0.90م × 2.10م تفتح للغرفة</li>
+    <li>أبواب الحمامين: 0.70م × 2.10م تفتح للداخل</li>
+    <li>باب دورة مياه الضيوف: 0.70م × 2.10م</li>
+    <li>باب المطبخ: 0.80م أو مفتوح (نصف مفتوح)</li>
+    <li>شبابيك المعيشة على الشارع: 1.60م × 1.40م (ارتفاع حصوة 0.90م)</li>
+    <li>شبابيك غرف النوم على الفناء الخلفي: 1.20م × 1.20م</li>
+    <li>شباك المطبخ والحمامات على المناور: 0.80م × 0.80م</li>
+  </ul></div>
+</div>
+
+</div><!-- /main -->
+
+<script>
+// ===================== ARCHITECTURAL DRAWING HELPERS =====================
+
+// Draw a door: standard architectural symbol (arc + door leaf)
+// wallSide: 'top','bottom','left','right' = which wall it's in
+// pos: position along wall (center of door)
+// w: door width in px
+// openDir: 1 or -1 (which side arc swings)
+function drawDoor(ctx, x, y, width, wallSide, openDir, color='#5d4e8a'){
+  ctx.save();
+  ctx.strokeStyle = color;
+  ctx.lineWidth = 1.5;
+  ctx.fillStyle = 'rgba(93,78,138,0.15)';
+
+  if(wallSide === 'top' || wallSide === 'bottom'){
+    // Door in horizontal wall: leaf goes vertically
+    const leafX = x;
+    const leafY = y;
+    // Door leaf line
+    ctx.beginPath();
+    ctx.moveTo(leafX, leafY);
+    ctx.lineTo(leafX + width * openDir, leafY);
+    ctx.stroke();
+    // Arc
+    ctx.beginPath();
+    ctx.arc(leafX, leafY, width, 0, Math.PI/2 * (openDir > 0 ? 1 : -1), openDir < 0);
+    ctx.lineTo(leafX, leafY);
+    ctx.closePath();
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(leafX, leafY, width, 0, Math.PI/2 * (openDir > 0 ? 1 : -1), openDir < 0);
+    ctx.stroke();
+  } else {
+    // Door in vertical wall: leaf goes horizontally
+    const leafX = x;
+    const leafY = y;
+    ctx.beginPath();
+    ctx.moveTo(leafX, leafY);
+    ctx.lineTo(leafX, leafY + width * openDir);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(leafX, leafY, width, Math.PI/2, Math.PI/2 + Math.PI/2 * (openDir > 0 ? 1 : -1), openDir < 0);
+    ctx.lineTo(leafX, leafY);
+    ctx.closePath();
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(leafX, leafY, width, Math.PI/2, Math.PI/2 + Math.PI/2 * (openDir > 0 ? 1 : -1), openDir < 0);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+// Draw a window: 3 parallel lines in a wall gap
+function drawWindow(ctx, x, y, w, isHorizontal, color='#1a7abf'){
+  ctx.save();
+  ctx.strokeStyle = color;
+  ctx.lineWidth = 1.5;
+  if(isHorizontal){
+    // window in top/bottom wall
+    ctx.fillStyle = 'rgba(135,195,235,0.4)';
+    ctx.fillRect(x, y-1, w, 10);
+    ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x+w, y); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x, y+4); ctx.lineTo(x+w, y+4); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x, y+8); ctx.lineTo(x+w, y+8); ctx.stroke();
+  } else {
+    // window in left/right wall
+    ctx.fillStyle = 'rgba(135,195,235,0.4)';
+    ctx.fillRect(x-1, y, 10, w);
+    ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, y+w); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x+4, y); ctx.lineTo(x+4, y+w); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x+8, y); ctx.lineTo(x+8, y+w); ctx.stroke();
+  }
+  ctx.restore();
+}
+
+// Draw staircase with steps and up arrow
+function drawStair(ctx, x, y, w, h, steps){
+  ctx.save();
+  ctx.fillStyle = '#dce8f0';
+  ctx.fillRect(x, y, w, h);
+  ctx.strokeStyle = '#4a7a9b';
+  ctx.lineWidth = 1;
+  ctx.strokeRect(x, y, w, h);
+  // Steps (horizontal lines)
+  const stepH = h / steps;
+  for(let i=1; i<steps; i++){
+    ctx.beginPath();
+    ctx.moveTo(x, y + i*stepH);
+    ctx.lineTo(x+w, y + i*stepH);
+    ctx.stroke();
+  }
+  // Diagonal arrow UP
+  ctx.strokeStyle = '#c0392b';
+  ctx.lineWidth = 1.5;
+  ctx.setLineDash([3,2]);
+  ctx.beginPath();
+  ctx.moveTo(x+w*0.2, y+h*0.85);
+  ctx.lineTo(x+w*0.8, y+h*0.15);
+  ctx.stroke();
+  ctx.setLineDash([]);
+  // Arrowhead
+  ctx.beginPath();
+  ctx.moveTo(x+w*0.8, y+h*0.15);
+  ctx.lineTo(x+w*0.7, y+h*0.22);
+  ctx.lineTo(x+w*0.75, y+h*0.28);
+  ctx.closePath();
+  ctx.fillStyle = '#c0392b';
+  ctx.fill();
+  // UP label
+  ctx.fillStyle = '#c0392b';
+  ctx.font = 'bold 8px Cairo';
+  ctx.textAlign = 'center';
+  ctx.fillText('↑ صعود', x+w/2, y+h/2+4);
+  ctx.restore();
+}
+
+// Draw elevator: rectangle with X cross and "A" label
+function drawElevator(ctx, x, y, w, h){
+  ctx.save();
+  ctx.fillStyle = '#f0e6ff';
+  ctx.fillRect(x, y, w, h);
+  ctx.strokeStyle = '#7d3c98';
+  ctx.lineWidth = 1.5;
+  ctx.strokeRect(x, y, w, h);
+  // X lines
+  ctx.strokeStyle = '#7d3c98';
+  ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x+w, y+h); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(x+w, y); ctx.lineTo(x, y+h); ctx.stroke();
+  // Label
+  ctx.fillStyle = '#7d3c98';
+  ctx.font = 'bold 11px Cairo';
+  ctx.textAlign = 'center';
+  ctx.fillText('أسانسير', x+w/2, y+h/2+4);
+  ctx.restore();
+}
+
+// Draw room with fill color and centered label
+function drawRoom(ctx, x, y, w, h, color, label, sub, fs=11){
+  ctx.fillStyle = color;
+  ctx.fillRect(x, y, w, h);
+  ctx.fillStyle = '#333';
+  ctx.font = `bold ${fs}px Cairo,sans-serif`;
+  ctx.textAlign = 'center';
+  const cy = y + h/2 + (sub ? -6 : 4);
+  ctx.fillText(label, x+w/2, cy);
+  if(sub){
+    ctx.font = `${fs-1}px Cairo,sans-serif`;
+    ctx.fillStyle = '#666';
+    ctx.fillText(sub, x+w/2, cy+14);
+  }
+}
+
+function titleBlock(ctx, text, x, y, w){
+  ctx.fillStyle = '#0d1b2a';
+  ctx.fillRect(x, y, w, 26);
+  ctx.fillStyle = '#c0922f';
+  ctx.font = 'bold 12px Cairo,sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText(text, x+w/2, y+18);
+}
+
+function drawArrowNorth(ctx, cx, cy){
+  ctx.save();
+  ctx.strokeStyle = '#c0922f'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(cx, cy-18); ctx.lineTo(cx, cy+18); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(cx, cy-18); ctx.lineTo(cx-7, cy-5); ctx.lineTo(cx+7, cy-5); ctx.closePath();
+  ctx.fillStyle = '#c0922f'; ctx.fill();
+  ctx.fillStyle = '#c0922f'; ctx.font = 'bold 11px Cairo'; ctx.textAlign = 'center';
+  ctx.fillText('ش', cx, cy-22);
+  ctx.restore();
+}
+
+function gridLines(ctx, W, H){
+  ctx.strokeStyle = '#e0ddd8'; ctx.lineWidth = 0.4;
+  for(let x=0; x<W; x+=15){ ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,H); ctx.stroke(); }
+  for(let y=0; y<H; y+=15){ ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(W,y); ctx.stroke(); }
+}
+
+// ===================== SITE PLAN =====================
+function drawSitePlan(){
+  const cv = document.getElementById('sitePlanCanvas');
+  const ctx = cv.getContext('2d');
+  const W=cv.width, H=cv.height;
+  ctx.fillStyle='#f0ede6'; ctx.fillRect(0,0,W,H);
+  gridLines(ctx,W,H);
+
+  const SC=17, ox=120, oy=55;
+  const LW=20*SC, LH=25*SC;
+
+  // Road
+  ctx.fillStyle='#c0c0c0'; ctx.fillRect(ox-65,oy-10,65,LH+30);
+  ctx.fillStyle='#aaa'; ctx.save(); ctx.translate(ox-32,oy+LH/2); ctx.rotate(-Math.PI/2);
+  ctx.font='11px Cairo'; ctx.textAlign='center'; ctx.fillText('الشارع - 12م',0,0); ctx.restore();
+  // Center line
+  ctx.strokeStyle='#fff'; ctx.lineWidth=1; ctx.setLineDash([6,4]);
+  ctx.beginPath(); ctx.moveTo(ox-32,oy); ctx.lineTo(ox-32,oy+LH); ctx.stroke();
+  ctx.setLineDash([]);
+
+  // Land
+  ctx.fillStyle='rgba(232,213,183,0.25)'; ctx.fillRect(ox,oy,LW,LH);
+  ctx.strokeStyle='#8B4513'; ctx.lineWidth=2.5; ctx.strokeRect(ox,oy,LW,LH);
+
+  // Setbacks
+  const fs=4*SC, bs=3*SC, ss=2*SC;
+  // Front green
+  ctx.fillStyle='rgba(125,206,160,0.35)'; ctx.fillRect(ox,oy,LW,fs);
+  ctx.fillStyle='#1e8449'; ctx.font='10px Cairo'; ctx.textAlign='center';
+  ctx.fillText('حديقة أمامية + جراجات - ارتداد 4م',ox+LW/2,oy+fs/2+4);
+  // Back green
+  ctx.fillStyle='rgba(125,206,160,0.25)'; ctx.fillRect(ox,oy+LH-bs,LW,bs);
+  ctx.fillStyle='#1e8449'; ctx.fillText('فناء خلفي - ارتداد 3م',ox+LW/2,oy+LH-bs/2+4);
+  // Side right
+  ctx.fillStyle='rgba(125,206,160,0.15)'; ctx.fillRect(ox+LW-ss,oy+fs,ss,LH-fs-bs);
+  ctx.fillStyle='#888'; ctx.font='8px Cairo'; ctx.textAlign='center';
+  ctx.save(); ctx.translate(ox+LW-ss/2,oy+fs+(LH-fs-bs)/2); ctx.rotate(-Math.PI/2);
+  ctx.fillText('ارتداد 2م',0,0); ctx.restore();
+
+  // Building
+  const bx=ox, by=oy+fs, bw=LW-ss, bh=LH-fs-bs;
+  ctx.fillStyle='#2c3e50'; ctx.fillRect(bx,by,bw,bh);
+  ctx.fillStyle='#fff'; ctx.font='bold 13px Cairo'; ctx.textAlign='center';
+  ctx.fillText('مبنى سكني',bx+bw/2,by+bh/2-12);
+  ctx.font='11px Cairo';
+  ctx.fillText('أرضي + دورين | 6 شقق',bx+bw/2,by+bh/2+6);
+  ctx.fillText('300م² / دور',bx+bw/2,by+bh/2+22);
+
+  // Garages
+  const gw=(LW-10)/2;
+  ctx.fillStyle='rgba(249,231,159,0.85)';
+  ctx.fillRect(ox+5,oy+5,gw-5,fs-12);
+  ctx.fillRect(ox+gw+5,oy+5,gw-5,fs-12);
+  ctx.fillStyle='#7d6608'; ctx.font='10px Cairo';
+  ctx.fillText('🚗 جراج 1',ox+gw/2,oy+fs/2);
+  ctx.fillText('🚗 جراج 2',ox+gw+5+gw/2,oy+fs/2);
+
+  // Main entrance on building
+  const entW=30;
+  const entX=bx+bw/2-entW/2;
+  ctx.fillStyle='#e74c3c'; ctx.fillRect(entX, by-5, entW, 10);
+  ctx.fillStyle='#c0392b'; ctx.font='bold 8px Cairo'; ctx.textAlign='center';
+  ctx.fillText('مدخل رئيسي', entX+entW/2, by-8);
+
+  // Main entrance door symbol
+  drawDoor(ctx, entX+entW/2, by, entW/2, 'top', 1);
+
+  // Dimensions
+  ctx.strokeStyle='#555'; ctx.lineWidth=0.8; ctx.setLineDash([4,3]);
+  ctx.beginPath(); ctx.moveTo(ox,oy-22); ctx.lineTo(ox+LW,oy-22); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(ox,oy-27); ctx.lineTo(ox,oy-17); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(ox+LW,oy-27); ctx.lineTo(ox+LW,oy-17); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle='#333'; ctx.font='bold 11px Cairo'; ctx.textAlign='center';
+  ctx.fillText('20.00م',ox+LW/2,oy-25);
+
+  ctx.setLineDash([4,3]);
+  ctx.beginPath(); ctx.moveTo(ox+LW+22,oy); ctx.lineTo(ox+LW+22,oy+LH); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(ox+LW+17,oy); ctx.lineTo(ox+LW+27,oy); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(ox+LW+17,oy+LH); ctx.lineTo(ox+LW+27,oy+LH); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.save(); ctx.translate(ox+LW+38,oy+LH/2); ctx.rotate(-Math.PI/2);
+  ctx.fillStyle='#333'; ctx.font='bold 11px Cairo'; ctx.textAlign='center'; ctx.fillText('25.00م',0,0); ctx.restore();
+
+  drawArrowNorth(ctx, W-50, 70);
+  ctx.fillStyle='#555'; ctx.font='10px Cairo'; ctx.textAlign='right';
+  ctx.fillText('مقياس 1:200', W-15, H-10);
+  titleBlock(ctx,'مخطط الموقع العام - قطعة 500م² - مدينة العبور الجديدة',10,H-32,W-20);
+}
+
+// ===================== FLOOR PLAN (detailed) =====================
+function drawFloorPlan(canvasId, floorLabel, floorColor, isGround){
+  const cv = document.getElementById(canvasId);
+  const ctx = cv.getContext('2d');
+  const W=cv.width, H=cv.height;
+  ctx.fillStyle='#f8f5ef'; ctx.fillRect(0,0,W,H);
+  gridLines(ctx,W,H);
+
+  const WALL=14; // outer wall px
+  const IW=10;   // inner wall px
+  const SC=24;   // 1m = 24px
+
+  // Building: 18m wide x 18m deep (interior)
+  const ox=70, oy=55;
+  const BW=18*SC, BH=18*SC;
+
+  // ---- OUTER WALLS ----
+  const wallClr='#2c2c2c';
+  // top
+  ctx.fillStyle=wallClr; ctx.fillRect(ox,oy,BW,WALL);
+  // bottom
+  ctx.fillStyle=wallClr; ctx.fillRect(ox,oy+BH-WALL,BW,WALL);
+  // left
+  ctx.fillStyle=wallClr; ctx.fillRect(ox,oy,WALL,BH);
+  // right
+  ctx.fillStyle=wallClr; ctx.fillRect(ox+BW-WALL,oy,WALL,BH);
+
+  const ix=ox+WALL, iy=oy+WALL;
+  const iw=BW-WALL*2, ih=BH-WALL*2;
+
+  // ---- CENTER SPINE WALL between units ----
+  // leave gap for stair/elevator core in middle
+  const stairCoreW=4*SC; // 4m core
+  const spineLeft = ix + iw/2 - IW/2;
+  // Spine wall top portion
+  const coreTopY = iy + 4*SC; // after 4m from top
+  const coreBotY = iy + ih - 4*SC; // 4m from bottom
+  ctx.fillStyle='#555';
+  ctx.fillRect(spineLeft, iy, IW, coreTopY-iy); // top segment
+  ctx.fillRect(spineLeft, coreBotY, IW, ih-(coreBotY-iy)); // bottom segment
+
+  // ---- STAIR + ELEVATOR CORE (center) ----
+  const coreX = ix + iw/2 - stairCoreW/2;
+  const coreY = coreTopY;
+  const coreH = coreBotY - coreTopY;
+  // Core boundary walls
+  ctx.fillStyle='#3d3d3d';
+  ctx.fillRect(coreX, coreY, IW, coreH); // left wall of core
+  ctx.fillRect(coreX+stairCoreW-IW, coreY, IW, coreH); // right wall of core
+  ctx.fillRect(coreX, coreY, stairCoreW, IW); // top wall of core
+  ctx.fillRect(coreX, coreY+coreH-IW, stairCoreW, IW); // bottom wall of core
+
+  // Stair
+  const stairX=coreX+IW, stairY=coreY+IW;
+  const stairW=stairCoreW-IW*2, stairH=(coreH-IW*2)*0.58;
+  drawStair(ctx, stairX, stairY, stairW, stairH, 14);
+
+  // Elevator
+  const liftX=stairX, liftY=stairY+stairH+4;
+  const liftW=stairW, liftH=(coreH-IW*2)*0.38;
+  drawElevator(ctx, liftX, liftY, liftW, liftH);
+
+  // ---- UNIT 1 (RIGHT side from viewer - شقة 1) ----
+  const u1x=ix, u1w=iw/2-IW/2;
+
+  // Zones heights
+  const entH=3*SC; // entrance zone 3m
+  const cor1H=1.2*SC; // corridor 1.2m
+  const livH=5*SC;  // living 5m
+  const cor2H=1.2*SC;
+  const bedH=ih-entH-cor1H-livH-cor2H; // remaining for bedrooms
+
+  // --- Entrance Zone ---
+  const recpW=u1w*0.62, wcW=u1w*0.38;
+  drawRoom(ctx, u1x, iy, recpW, entH, '#d4e6f1', 'ريسبشن', '3.5×3م');
+  drawRoom(ctx, u1x+recpW, iy, wcW, entH, '#fde8d8', 'دورة مياه\nضيوف', '1.5×2م', 10);
+
+  // Inner wall between recption and WC
+  ctx.fillStyle='#777'; ctx.fillRect(u1x+recpW, iy, IW, entH);
+
+  // Corridor 1
+  ctx.fillStyle='#eaecee';
+  ctx.fillRect(u1x, iy+entH, u1w, cor1H);
+  ctx.fillStyle='#777'; ctx.font='9px Cairo'; ctx.textAlign='center';
+  ctx.fillText('ممر الدخول → المعيشة  (1.20م)', u1x+u1w/2, iy+entH+cor1H/2+4);
+
+  // --- Living Zone ---
+  const kitW=u1w*0.4;
+  drawRoom(ctx, u1x, iy+entH+cor1H, kitW, livH, '#f5eef8', 'مطبخ', '3×3.5م');
+  ctx.fillStyle='#888'; ctx.fillRect(u1x+kitW, iy+entH+cor1H, IW, livH);
+  drawRoom(ctx, u1x+kitW+IW, iy+entH+cor1H, u1w-kitW-IW, livH, '#fef9e7', 'صالة + سفرة', '5×4.5م');
+
+  // Corridor 2
+  const c2y=iy+entH+cor1H+livH;
+  ctx.fillStyle='#eaecee'; ctx.fillRect(u1x, c2y, u1w, cor2H);
+  ctx.fillStyle='#777'; ctx.font='9px Cairo'; ctx.textAlign='center';
+  ctx.fillText('ممر المعيشة → غرف النوم  (1.20م)', u1x+u1w/2, c2y+cor2H/2+4);
+
+  // --- Bedroom Zone ---
+  const bz=c2y+cor2H;
+  const mBW=u1w*0.48, mBH=bedH*0.55;
+  const bath1H=bedH*0.45*0.55;
+  const b2H=bedH*0.55, b3H=bedH*0.45;
+  const b23W=u1w-mBW;
+
+  drawRoom(ctx, u1x, bz, mBW, mBH, '#d5f5e3', 'غرفة ماستر', '4.5×4م');
+  drawRoom(ctx, u1x, bz+mBH, mBW, bedH-mBH, '#fde8d8', 'حمام ماستر', '2×2.5م', 10);
+  ctx.fillStyle='#888'; ctx.fillRect(u1x+mBW, bz, IW, bedH);
+  drawRoom(ctx, u1x+mBW+IW, bz, b23W-IW, b2H, '#d5f5e3', 'غرفة 2', '3.5×3.5م');
+  ctx.fillStyle='#888'; ctx.fillRect(u1x+mBW+IW, bz+b2H, b23W-IW, IW);
+  drawRoom(ctx, u1x+mBW+IW, bz+b2H+IW, b23W-IW, b3H-IW*2, '#d5f5e3', 'غرفة 3', '3.5×3م');
+  drawRoom(ctx, u1x+mBW+IW, bz+bedH-1.8*SC, b23W-IW, 1.8*SC, '#fde8d8', 'حمام مشترك', '2×2م', 9);
+
+  // ---- UNIT 2 (LEFT - mirrored) ----
+  const u2x=ix+iw/2+IW/2, u2w=u1w;
+
+  drawRoom(ctx, u2x+u2w-recpW, iy, recpW, entH, '#d4e6f1', 'ريسبشن', '3.5×3م');
+  drawRoom(ctx, u2x, iy, wcW, entH, '#fde8d8', 'دورة مياه\nضيوف', '1.5×2م', 10);
+  ctx.fillStyle='#777'; ctx.fillRect(u2x+wcW, iy, IW, entH);
+
+  ctx.fillStyle='#eaecee'; ctx.fillRect(u2x, iy+entH, u2w, cor1H);
+  ctx.fillStyle='#777'; ctx.font='9px Cairo'; ctx.textAlign='center';
+  ctx.fillText('ممر الدخول → المعيشة  (1.20م)', u2x+u2w/2, iy+entH+cor1H/2+4);
+
+  drawRoom(ctx, u2x+u2w-kitW, iy+entH+cor1H, kitW, livH, '#f5eef8', 'مطبخ', '3×3.5م');
+  ctx.fillStyle='#888'; ctx.fillRect(u2x+u2w-kitW-IW, iy+entH+cor1H, IW, livH);
+  drawRoom(ctx, u2x, iy+entH+cor1H, u2w-kitW-IW, livH, '#fef9e7', 'صالة + سفرة', '5×4.5م');
+
+  ctx.fillStyle='#eaecee'; ctx.fillRect(u2x, c2y, u2w, cor2H);
+  ctx.fillStyle='#777'; ctx.font='9px Cairo'; ctx.textAlign='center';
+  ctx.fillText('ممر المعيشة → غرف النوم  (1.20م)', u2x+u2w/2, c2y+cor2H/2+4);
+
+  const mBW2=mBW;
+  drawRoom(ctx, u2x+u2w-mBW2, bz, mBW2, mBH, '#d5f5e3', 'غرفة ماستر', '4.5×4م');
+  drawRoom(ctx, u2x+u2w-mBW2, bz+mBH, mBW2, bedH-mBH, '#fde8d8', 'حمام ماستر', '2×2.5م', 10);
+  ctx.fillStyle='#888'; ctx.fillRect(u2x+u2w-mBW2-IW, bz, IW, bedH);
+  drawRoom(ctx, u2x, bz, b23W-IW, b2H, '#d5f5e3', 'غرفة 2', '3.5×3.5م');
+  ctx.fillStyle='#888'; ctx.fillRect(u2x, bz+b2H, b23W-IW, IW);
+  drawRoom(ctx, u2x, bz+b2H+IW, b23W-IW, b3H-IW*2, '#d5f5e3', 'غرفة 3', '3.5×3م');
+  drawRoom(ctx, u2x, bz+bedH-1.8*SC, b23W-IW, 1.8*SC, '#fde8d8', 'حمام مشترك', '2×2م', 9);
+
+  // ===================== DOORS =====================
+  // Opening in outer top wall = clear background for door/window
+  const topWallY = oy;
+
+  // 1. Main entrance door (center of top wall) - double door
+  const mainDoorW=1.6*SC;
+  const mainDoorX=ox+BW/2-mainDoorW/2;
+  ctx.fillStyle='#f8f5ef'; ctx.fillRect(mainDoorX, topWallY, mainDoorW, WALL+2);
+  // Left leaf
+  ctx.save();
+  ctx.strokeStyle='#c0392b'; ctx.lineWidth=2;
+  ctx.fillStyle='rgba(192,57,43,0.12)';
+  ctx.beginPath(); ctx.moveTo(mainDoorX+mainDoorW/2, topWallY+WALL);
+  ctx.arc(mainDoorX+mainDoorW/2, topWallY+WALL, mainDoorW/2, -Math.PI/2, 0);
+  ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(mainDoorX+mainDoorW/2, topWallY+WALL);
+  ctx.arc(mainDoorX+mainDoorW/2, topWallY+WALL, mainDoorW/2, -Math.PI/2, Math.PI, true);
+  ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.fillStyle='#c0392b'; ctx.font='7px Cairo'; ctx.textAlign='center';
+  ctx.fillText('باب رئيسي 1.60م', mainDoorX+mainDoorW/2, topWallY-4);
+  ctx.restore();
+
+  // Helper: open wall gap + draw door
+  function placeDoor(wx, wy, dw, wallThick, isHoriz, pivotSide, swingDir, label){
+    if(isHoriz){
+      ctx.fillStyle='#f8f5ef'; ctx.fillRect(wx, wy, dw, wallThick+2);
+      const pivX = pivotSide==='right' ? wx+dw : wx;
+      const swY = wy + wallThick;
+      ctx.save();
+      ctx.strokeStyle='#5d4e8a'; ctx.lineWidth=1.5;
+      ctx.fillStyle='rgba(93,78,138,0.12)';
+      ctx.beginPath();
+      ctx.moveTo(pivX, swY);
+      ctx.arc(pivX, swY, dw, -Math.PI/2, -Math.PI/2 + Math.PI/2*swingDir, swingDir<0);
+      ctx.lineTo(pivX, swY);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+      // door leaf line
+      ctx.beginPath(); ctx.moveTo(pivX, swY);
+      const leafAngle = -Math.PI/2 + Math.PI/2*swingDir;
+      ctx.lineTo(pivX + dw*Math.cos(leafAngle), swY + dw*Math.sin(leafAngle));
+      ctx.stroke();
+      ctx.restore();
+    } else {
+      ctx.fillStyle='#f8f5ef'; ctx.fillRect(wx, wy, wallThick+2, dw);
+      const pivY = pivotSide==='bottom' ? wy+dw : wy;
+      const swX = wx + wallThick;
+      ctx.save();
+      ctx.strokeStyle='#5d4e8a'; ctx.lineWidth=1.5;
+      ctx.fillStyle='rgba(93,78,138,0.12)';
+      ctx.beginPath();
+      ctx.moveTo(swX, pivY);
+      ctx.arc(swX, pivY, dw, Math.PI, Math.PI + Math.PI/2*swingDir, swingDir<0);
+      ctx.lineTo(swX, pivY);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.restore();
+    }
+    if(label){
+      ctx.fillStyle='#5d4e8a'; ctx.font='7px Cairo'; ctx.textAlign='center';
+      const lx = isHoriz ? wx+dw/2 : wx+wallThick/2;
+      const ly = isHoriz ? wy-4 : wy+dw/2;
+      if(!isHoriz){ ctx.save(); ctx.translate(lx-12, ly); ctx.rotate(-Math.PI/2); ctx.fillText(label,0,0); ctx.restore(); }
+      else ctx.fillText(label, lx, ly);
+    }
+  }
+
+  function placeWindow(wx, wy, ww, wallThick, isHoriz, label){
+    if(isHoriz){
+      ctx.fillStyle='#f8f5ef'; ctx.fillRect(wx, wy, ww, wallThick+1);
+      drawWindow(ctx, wx, wy+2, ww, true);
+    } else {
+      ctx.fillStyle='#f8f5ef'; ctx.fillRect(wx, wy, wallThick+1, ww);
+      drawWindow(ctx, wx+2, wy, ww, false);
+    }
+    if(label){
+      ctx.fillStyle='#1a7abf'; ctx.font='7px Cairo'; ctx.textAlign='center';
+      if(!isHoriz){ ctx.save(); ctx.translate(wx-4, wy+ww/2); ctx.rotate(-Math.PI/2); ctx.fillText(label,0,0); ctx.restore(); }
+      else ctx.fillText(label, wx+ww/2, wy-4);
+    }
+  }
+
+  // Apartment 1 doors:
+  // Apt 1 front door (from stair landing = left side of spine, near top)
+  // Door in left spine wall, near the entry of unit1
+  placeDoor(spineLeft-IW, iy+entH*0.35, 0.9*SC, IW, false, 'top', 1, 'باب شقة 1\n0.90م');
+
+  // WC door (horizontal top of WC)
+  placeDoor(u1x, iy, 0.7*SC, WALL, true, 'right', 1, 'دورة مياه');
+
+  // Inner door recption → living (in corridor wall)
+  placeDoor(u1x+u1w*0.3, iy+entH, 0.9*SC, IW, true, 'right', 1, 'باب 0.90م');
+
+  // Living → bedroom corridor door
+  placeDoor(u1x+u1w*0.3, c2y, 0.9*SC, IW, true, 'right', -1, 'باب 0.90م');
+
+  // Master bedroom door
+  placeDoor(u1x+mBW, bz+mBH*0.1, 0.9*SC, IW, false, 'top', 1, 'ماستر');
+
+  // Master bathroom door
+  placeDoor(u1x+mBW*0.2, bz+mBH, 0.7*SC, IW, true, 'left', 1, 'حمام ماستر');
+
+  // Bedroom 2 door
+  placeDoor(u1x+mBW+IW, bz+b2H*0.15, 0.9*SC, IW, false, 'top', -1, 'غرفة 2');
+
+  // Bedroom 3 door
+  placeDoor(u1x+mBW+IW, bz+b2H+IW+b3H*0.15, 0.9*SC, IW, false, 'top', -1, 'غرفة 3');
+
+  // Shared bath door
+  placeDoor(u1x+mBW+IW+b23W*0.2, bz+bedH-1.8*SC, 0.7*SC, IW, true, 'left', 1, 'حمام');
+
+  // Kitchen door
+  placeDoor(u1x, iy+entH+cor1H+livH*0.1, 0.8*SC, WALL, false, 'top', 1, 'مطبخ');
+
+  // Apartment 2 doors (mirror):
+  placeDoor(spineLeft+IW+4, iy+entH*0.35, 0.9*SC, IW, false, 'top', -1, 'باب شقة 2\n0.90م');
+  placeDoor(u2x+u2w-0.7*SC, iy, 0.7*SC, WALL, true, 'left', -1, 'دورة مياه');
+  placeDoor(u2x+u2w*0.55, iy+entH, 0.9*SC, IW, true, 'left', -1, 'باب 0.90م');
+  placeDoor(u2x+u2w*0.55, c2y, 0.9*SC, IW, true, 'left', 1, 'باب 0.90م');
+  placeDoor(u2x+u2w-mBW2-IW, bz+mBH*0.1, 0.9*SC, IW, false, 'top', -1, 'ماستر');
+  placeDoor(u2x+u2w-mBW2+mBW2*0.2, bz+mBH, 0.7*SC, IW, true, 'right', -1, 'حمام ماستر');
+  placeDoor(u2x+u2w-mBW2-IW, bz+b2H*0.15, 0.9*SC, IW, false, 'top', 1, 'غرفة 2');
+  placeDoor(u2x+u2w-mBW2-IW, bz+b2H+IW+b3H*0.15, 0.9*SC, IW, false, 'top', 1, 'غرفة 3');
+  placeDoor(u2x+(b23W-IW)*0.6, bz+bedH-1.8*SC, 0.7*SC, IW, true, 'right', -1, 'حمام');
+  placeDoor(u2x+u2w-WALL, iy+entH+cor1H+livH*0.1, 0.8*SC, WALL, false, 'top', -1, 'مطبخ');
+
+  // ===================== WINDOWS =====================
+  // Front wall (top) - living room windows for both units
+  // Unit 1 living windows (2 windows on north facade)
+  placeWindow(u1x+0.5*SC, oy, 1.6*SC, WALL, true, 'ش1.60م');
+  placeWindow(u1x+3*SC, oy, 1.6*SC, WALL, true, 'ش1.60م');
+  // Unit 2 living windows
+  placeWindow(u2x+0.5*SC, oy, 1.6*SC, WALL, true, 'ش1.60م');
+  placeWindow(u2x+3*SC, oy, 1.6*SC, WALL, true, 'ش1.60م');
+
+  // Back wall (bottom) - bedroom windows
+  placeWindow(u1x+0.5*SC, oy+BH-WALL, 1.2*SC, WALL, true, 'ش1.20م');
+  placeWindow(u1x+2.5*SC, oy+BH-WALL, 1.2*SC, WALL, true, 'ش1.20م');
+  placeWindow(u1x+4.5*SC, oy+BH-WALL, 1.2*SC, WALL, true, 'ش1.20م');
+  placeWindow(u2x+0.5*SC, oy+BH-WALL, 1.2*SC, WALL, true, 'ش1.20م');
+  placeWindow(u2x+2.5*SC, oy+BH-WALL, 1.2*SC, WALL, true, 'ش1.20م');
+  placeWindow(u2x+4.5*SC, oy+BH-WALL, 1.2*SC, WALL, true, 'ش1.20م');
+
+  // Left wall - kitchen/bathroom windows (on manwar side)
+  placeWindow(ox, iy+entH+cor1H+1*SC, 0.8*SC, WALL, false, 'مطبخ');
+  placeWindow(ox, iy+entH+cor1H+3*SC, 0.8*SC, WALL, false, 'حمام');
+  // Right wall
+  placeWindow(ox+BW-WALL, iy+entH+cor1H+1*SC, 0.8*SC, WALL, false, 'مطبخ');
+  placeWindow(ox+BW-WALL, iy+entH+cor1H+3*SC, 0.8*SC, WALL, false, 'حمام');
+
+  // ===================== LABELS =====================
+  ctx.fillStyle='#c0922f'; ctx.font='bold 13px Cairo'; ctx.textAlign='center';
+  ctx.fillText('شقة رقم 1', u1x+u1w/2, iy-10);
+  ctx.fillText('شقة رقم 2', u2x+u2w/2, iy-10);
+
+  // Zone labels
+  ctx.fillStyle='rgba(192,146,47,0.8)'; ctx.font='bold 8px Cairo'; ctx.textAlign='right';
+  ctx.fillText('Z1-مدخل', ox-5, iy+entH/2+4);
+  ctx.fillText('Z2-معيشة', ox-5, iy+entH+cor1H+livH/2+4);
+  ctx.fillText('Z3-نوم', ox-5, bz+bedH/2+4);
+
+  // Section cut lines
+  ctx.strokeStyle='#e74c3c'; ctx.lineWidth=1; ctx.setLineDash([8,4]);
+  // A-A horizontal
+  ctx.beginPath(); ctx.moveTo(ox-30, iy+ih*0.4); ctx.lineTo(ox+BW+30, iy+ih*0.4); ctx.stroke();
+  ctx.fillStyle='#e74c3c'; ctx.font='bold 9px Cairo';
+  ctx.textAlign='left'; ctx.fillText('A', ox+BW+5, iy+ih*0.4+4);
+  ctx.textAlign='right'; ctx.fillText('A', ox-5, iy+ih*0.4+4);
+  // B-B vertical
+  ctx.beginPath(); ctx.moveTo(ox+BW*0.5, oy-25); ctx.lineTo(ox+BW*0.5, oy+BH+25); ctx.stroke();
+  ctx.textAlign='center'; ctx.fillText('B', ox+BW*0.5, oy-28);
+  ctx.fillText('B', ox+BW*0.5, oy+BH+22);
+  ctx.setLineDash([]);
+
+  // Dimensions
+  ctx.strokeStyle='#333'; ctx.lineWidth=0.8; ctx.setLineDash([4,3]);
+  ctx.beginPath(); ctx.moveTo(ox,oy-22); ctx.lineTo(ox+BW,oy-22); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(ox,oy-27); ctx.lineTo(ox,oy-17); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(ox+BW,oy-27); ctx.lineTo(ox+BW,oy-17); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle='#333'; ctx.font='11px Cairo'; ctx.textAlign='center';
+  ctx.fillText('18.00م', ox+BW/2, oy-25);
+  ctx.setLineDash([4,3]);
+  ctx.beginPath(); ctx.moveTo(ox+BW+22,oy); ctx.lineTo(ox+BW+22,oy+BH); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(ox+BW+17,oy); ctx.lineTo(ox+BW+27,oy); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(ox+BW+17,oy+BH); ctx.lineTo(ox+BW+27,oy+BH); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.save(); ctx.translate(ox+BW+38,oy+BH/2); ctx.rotate(-Math.PI/2);
+  ctx.fillStyle='#333'; ctx.font='11px Cairo'; ctx.textAlign='center'; ctx.fillText('18.00م',0,0); ctx.restore();
+
+  // Floor label
+  ctx.fillStyle=floorColor; ctx.font='bold 14px Cairo'; ctx.textAlign='right';
+  ctx.fillText(floorLabel, W-15, 28);
+
+  // Legend symbols
+  ctx.fillStyle='#333'; ctx.font='9px Cairo'; ctx.textAlign='right';
+  ctx.fillText('▐ = باب   ═ = شباك   ⬛ = سلم   ✕ = أسانسير', W-15, H-40);
+
+  drawArrowNorth(ctx, W-45, H-80);
+  ctx.fillStyle='#555'; ctx.font='10px Cairo'; ctx.textAlign='right';
+  ctx.fillText('مقياس 1:100', W-15, H-10);
+  titleBlock(ctx, `مسقط ${floorLabel} - شقتان - مع الأبواب والشبابيك والسلم والأسانسير`, 10, H-30, W-20);
+}
+
+// ===================== FACADE =====================
+function drawFacade(){
+  const cv=document.getElementById('facadeCanvas');
+  const ctx=cv.getContext('2d');
+  const W=cv.width, H=cv.height;
+  ctx.fillStyle='#f8f5ef'; ctx.fillRect(0,0,W,H);
+  gridLines(ctx,W,H);
+
+  const ox=70, baseY=H-80, SC=23;
+  const bw=18*SC;
+  const flH=3.3*SC;
+
+  // ground fill
+  ctx.fillStyle='#c8b89a'; ctx.fillRect(ox-10, baseY, bw+20, 35);
+  ctx.strokeStyle='#555'; ctx.lineWidth=2;
+  ctx.beginPath(); ctx.moveTo(10,baseY); ctx.lineTo(W-10,baseY); ctx.stroke();
+  ctx.fillStyle='#888'; ctx.font='10px Cairo'; ctx.textAlign='center';
+  ctx.fillText('منسوب الأرض ±0.00', ox+bw/2, baseY+18);
+
+  const flrClrs=['#e8e4dd','#f0ece4','#f5f1eb'];
+  for(let f=0;f<3;f++){
+    const fy=baseY-(f+1)*flH;
+    // slab
+    ctx.fillStyle='#6d6d7e'; ctx.fillRect(ox,fy,bw,7);
+    // wall
+    ctx.fillStyle=flrClrs[f]; ctx.fillRect(ox,fy+7,bw,flH-7);
+    ctx.strokeStyle='#bbb'; ctx.lineWidth=0.5; ctx.strokeRect(ox,fy+7,bw,flH-7);
+
+    // Windows per floor - 4 windows per unit = 8 total + stair window
+    const winDefs = [
+      {x:ox+0.5*SC, w:1.6*SC},{x:ox+2.5*SC, w:1.2*SC},
+      {x:ox+4.5*SC, w:0.8*SC},{x:ox+6.0*SC, w:1.2*SC},
+      // stair small window center
+      {x:ox+bw/2-0.4*SC, w:0.8*SC},
+      // unit 2 mirrors
+      {x:ox+bw-0.5*SC-1.6*SC, w:1.6*SC},{x:ox+bw-2.5*SC-1.2*SC, w:1.2*SC},
+      {x:ox+bw-4.5*SC-0.8*SC, w:0.8*SC},{x:ox+bw-6.0*SC-1.2*SC, w:1.2*SC},
+    ];
+    winDefs.forEach(wd=>{
+      const wy=fy+20;
+      const wh=f===0 ? 65 : 70; // ground floor slightly shorter
+      ctx.fillStyle='#7fb3d3';
+      ctx.fillRect(wd.x, wy, wd.w, wh);
+      ctx.strokeStyle='#fff'; ctx.lineWidth=1.5; ctx.strokeRect(wd.x, wy, wd.w, wh);
+      // glass lines
+      ctx.strokeStyle='rgba(255,255,255,0.6)'; ctx.lineWidth=0.8;
+      ctx.beginPath(); ctx.moveTo(wd.x+wd.w/2,wy); ctx.lineTo(wd.x+wd.w/2,wy+wh); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(wd.x,wy+wh/2); ctx.lineTo(wd.x+wd.w,wy+wh/2); ctx.stroke();
+      // sill
+      ctx.fillStyle='#aaa'; ctx.fillRect(wd.x-3,wy+wh,wd.w+6,5);
+    });
+
+    // Balconies for floors 1 & 2
+    if(f>0){
+      [[ox+0.5*SC, 3*SC],[ox+bw-0.5*SC-3*SC, 3*SC]].forEach(([bx,bwid])=>{
+        // slab
+        ctx.fillStyle='#bbb'; ctx.fillRect(bx-5, fy-15, bwid+10, 15);
+        ctx.fillStyle='#aaa'; ctx.fillRect(bx-5, fy-15, bwid+10, 5);
+        // railing posts
+        for(let p=0;p<=4;p++){
+          ctx.fillStyle='#888';
+          ctx.fillRect(bx-5+p*(bwid+10)/4, fy-15, 3, 15);
+        }
+        ctx.strokeStyle='#777'; ctx.lineWidth=1.5;
+        ctx.beginPath(); ctx.moveTo(bx-5,fy-15); ctx.lineTo(bx-5+bwid+10,fy-15); ctx.stroke();
+        // balcony door (glass sliding)
+        ctx.fillStyle='rgba(127,179,211,0.5)';
+        ctx.fillRect(bx+bwid*0.2, fy, bwid*0.6, flH*0.65);
+        ctx.strokeStyle='#fff'; ctx.lineWidth=1;
+        ctx.strokeRect(bx+bwid*0.2, fy, bwid*0.6, flH*0.65);
+      });
+    }
+
+    // Floor labels
+    const lbs=['الدور الأرضي','الدور الأول','الدور الثاني'];
+    ctx.fillStyle='#444'; ctx.font='10px Cairo'; ctx.textAlign='right';
+    ctx.fillText(lbs[f], ox-8, fy+flH/2);
+    ctx.fillStyle='#888'; ctx.font='9px Cairo';
+    ctx.fillText(`+${((f+1)*3.3).toFixed(2)}م`, ox-8, fy+flH/2+13);
+  }
+
+  // Service room on roof
+  const topY=baseY-3*flH;
+  ctx.fillStyle='#ccc'; ctx.fillRect(ox+2*SC,topY-2.8*SC,bw-4*SC,2.8*SC);
+  ctx.strokeStyle='#aaa'; ctx.lineWidth=1; ctx.strokeRect(ox+2*SC,topY-2.8*SC,bw-4*SC,2.8*SC);
+  // small windows on service room
+  ctx.fillStyle='#7fb3d3';
+  ctx.fillRect(ox+3*SC, topY-2.8*SC+8, 0.8*SC, 0.6*SC);
+  ctx.fillRect(ox+bw-3*SC-0.8*SC, topY-2.8*SC+8, 0.8*SC, 0.6*SC);
+  ctx.fillStyle='#555'; ctx.font='9px Cairo'; ctx.textAlign='center';
+  ctx.fillText('غرفة خدمات + خزان مياه', ox+bw/2, topY-1.4*SC+4);
+
+  // Parapet
+  ctx.fillStyle='#999'; ctx.fillRect(ox,topY-8,bw,9);
+  ctx.fillStyle='#888'; ctx.fillRect(ox-8,topY-8,bw+16,9);
+
+  // Main entrance
+  const entW=2.2*SC;
+  const entH2=2.2*SC;
+  const entX=ox+bw/2-entW/2;
+  ctx.fillStyle='#4a3429'; ctx.fillRect(entX, baseY-entH2, entW, entH2);
+  // arch
+  ctx.fillStyle='#3d2b1f';
+  ctx.beginPath(); ctx.arc(entX+entW/2, baseY-entH2, entW/2, Math.PI, 0); ctx.fill();
+  // door panels
+  ctx.fillStyle='#6d4c41'; ctx.fillRect(entX+5, baseY-entH2+10, entW/2-8, entH2-15);
+  ctx.fillStyle='#6d4c41'; ctx.fillRect(entX+entW/2+3, baseY-entH2+10, entW/2-8, entH2-15);
+  // canopy
+  ctx.fillStyle='#c0922f'; ctx.fillRect(entX-15, baseY-entH2-8, entW+30, 9);
+  ctx.fillStyle='#fff'; ctx.font='9px Cairo'; ctx.textAlign='center';
+  ctx.fillText('مدخل رئيسي', entX+entW/2, baseY-entH2/2+4);
+
+  // Height annotations
+  ctx.strokeStyle='#e74c3c'; ctx.lineWidth=1.2; ctx.setLineDash([]);
+  for(let f=0;f<3;f++){
+    const fy=baseY-(f+1)*flH;
+    const ax=ox+bw+35;
+    ctx.beginPath(); ctx.moveTo(ax-5,fy); ctx.lineTo(ax+5,fy); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(ax-5,fy+flH); ctx.lineTo(ax+5,fy+flH); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(ax,fy); ctx.lineTo(ax,fy+flH); ctx.stroke();
+    ctx.fillStyle='#e74c3c'; ctx.font='9px Cairo'; ctx.textAlign='left';
+    ctx.fillText('3.30م', ax+7, fy+flH/2+4);
+  }
+  // Total height
+  ctx.strokeStyle='#2980b9'; ctx.lineWidth=1.5;
+  ctx.beginPath(); ctx.moveTo(ox-30, baseY); ctx.lineTo(ox-30, baseY-3*flH); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(ox-35,baseY); ctx.lineTo(ox-25,baseY); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(ox-35,baseY-3*flH); ctx.lineTo(ox-25,baseY-3*flH); ctx.stroke();
+  ctx.fillStyle='#2980b9'; ctx.font='bold 10px Cairo'; ctx.textAlign='right';
+  ctx.save(); ctx.translate(ox-40, baseY-1.5*flH); ctx.rotate(-Math.PI/2);
+  ctx.textAlign='center'; ctx.fillText('10.50م', 0,0); ctx.restore();
+
+  titleBlock(ctx,'الواجهة الأمامية الشمالية - مع تفاصيل الشبابيك والشرفات والمدخل - مقياس 1:100',10,H-30,W-20);
+}
+
+// ===================== SECTIONS =====================
+function drawSection(canvasId, isAA){
+  const cv=document.getElementById(canvasId);
+  const ctx=cv.getContext('2d');
+  const W=cv.width, H=cv.height;
+  ctx.fillStyle='#f8f5ef'; ctx.fillRect(0,0,W,H);
+  gridLines(ctx,W,H);
+
+  const ox=55, baseY=H-60, SC=18;
+  const secW=(isAA?18:18)*SC;
+  const flH=3.3*SC, WT=12;
+
+  // Ground
+  ctx.fillStyle='#c8b89a'; ctx.fillRect(ox-15,baseY,secW+30,30);
+  ctx.strokeStyle='#555'; ctx.lineWidth=2;
+  ctx.beginPath(); ctx.moveTo(15,baseY); ctx.lineTo(W-15,baseY); ctx.stroke();
+
+  for(let f=0;f<3;f++){
+    const fy=baseY-(f+1)*flH;
+    // Slab hatch
+    ctx.fillStyle='#6d6d7e'; ctx.fillRect(ox,fy,secW,WT*0.7);
+    // Floor fill
+    ctx.fillStyle=['#e8e4dd','#f0ece4','#f5f1eb'][f];
+    ctx.fillRect(ox,fy+WT*0.7,secW,flH-WT*0.7);
+    // Outer walls cut
+    ctx.fillStyle='#3d3d3d';
+    ctx.fillRect(ox,fy,WT,flH);
+    ctx.fillRect(ox+secW-WT,fy,WT,flH);
+
+    // Interior partitions
+    if(isAA){
+      // A-A (east-west cut): shows room divisions
+      // Center spine wall
+      ctx.fillStyle='#666'; ctx.fillRect(ox+secW/2-6,fy,12,flH);
+      // Toilet partition
+      ctx.fillStyle='#888'; ctx.fillRect(ox+secW*0.25,fy,8,flH*0.5);
+      ctx.fillStyle='#888'; ctx.fillRect(ox+secW*0.75,fy,8,flH*0.5);
+
+      // Windows in outer walls
+      // Left wall window
+      ctx.fillStyle='#7fb3d3'; ctx.fillRect(ox,fy+flH*0.3,WT,flH*0.4);
+      ctx.fillStyle='#7fb3d3'; ctx.fillRect(ox+secW-WT,fy+flH*0.3,WT,flH*0.4);
+      ctx.fillStyle='#555'; ctx.font='8px Cairo'; ctx.textAlign='center';
+      ctx.fillText('شباك', ox-12, fy+flH*0.5+4);
+      ctx.fillText('شباك', ox+secW+12, fy+flH*0.5+4);
+
+      // Room labels
+      const lbs=['مطبخ/حمام','صالة معيشة','غرفة نوم'];
+      ctx.fillStyle='#555'; ctx.font='9px Cairo'; ctx.textAlign='center';
+      ctx.fillText(lbs[0], ox+secW*0.13, fy+flH*0.5+4);
+      ctx.fillText('معيشة', ox+secW*0.38, fy+flH*0.5+4);
+      ctx.fillText(lbs[2], ox+secW*0.62, fy+flH*0.5+4);
+      ctx.fillText(lbs[0], ox+secW*0.87, fy+flH*0.5+4);
+    } else {
+      // B-B (north-south cut): shows stair + lift + zones vertically
+      // Front wall (top=north)
+      ctx.fillStyle='#3d3d3d'; ctx.fillRect(ox,fy,secW,WT);
+
+      // Stair zone in center
+      const stZ=ox+secW*0.3, stZW=secW*0.4;
+      ctx.fillStyle='#dce8f0'; ctx.fillRect(stZ,fy+WT,stZW,flH-WT*2);
+      ctx.strokeStyle='#4a7a9b'; ctx.lineWidth=0.8;
+      ctx.strokeRect(stZ,fy+WT,stZW,flH-WT*2);
+      // Stair steps
+      const steps=8;
+      const sth=(flH-WT*2)/steps;
+      for(let s=1;s<steps;s++){
+        ctx.beginPath(); ctx.moveTo(stZ,fy+WT+s*sth); ctx.lineTo(stZ+stZW*0.55,fy+WT+s*sth); ctx.stroke();
+      }
+      // Lift
+      ctx.fillStyle='#f0e6ff';
+      ctx.fillRect(stZ+stZW*0.6,fy+WT,stZW*0.38,flH-WT*2);
+      ctx.strokeStyle='#7d3c98'; ctx.lineWidth=0.8;
+      ctx.strokeRect(stZ+stZW*0.6,fy+WT,stZW*0.38,flH-WT*2);
+      ctx.beginPath(); ctx.moveTo(stZ+stZW*0.6,fy+WT); ctx.lineTo(stZ+stZW,fy+WT+flH-WT*2); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(stZ+stZW,fy+WT); ctx.lineTo(stZ+stZW*0.6,fy+WT+flH-WT*2); ctx.stroke();
+
+      // Window openings in back wall (south)
+      ctx.fillStyle='#7fb3d3';
+      ctx.fillRect(ox+secW*0.05, fy+flH-WT, secW*0.12, WT);
+      ctx.fillRect(ox+secW*0.83, fy+flH-WT, secW*0.12, WT);
+      ctx.fillStyle='#555'; ctx.font='8px Cairo'; ctx.textAlign='center';
+      ctx.fillText('شباك', ox+secW*0.11, fy+flH+12);
+      ctx.fillText('شباك', ox+secW*0.89, fy+flH+12);
+
+      // Zone labels
+      ctx.fillStyle='#555'; ctx.font='8px Cairo'; ctx.textAlign='center';
+      ctx.fillText('مدخل', ox+secW*0.12, fy+flH*0.4+4);
+      ctx.fillText('سلم', stZ+stZW*0.25, fy+flH*0.6+4);
+      ctx.fillText('أسانسير', stZ+stZW*0.8, fy+flH*0.6+4);
+      ctx.fillText('نوم', ox+secW*0.88, fy+flH*0.4+4);
+    }
+
+    // Floor height dimension
+    const ax=ox+secW+30;
+    ctx.strokeStyle='#e74c3c'; ctx.lineWidth=1;
+    ctx.beginPath(); ctx.moveTo(ax,fy); ctx.lineTo(ax,fy+flH); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(ax-5,fy); ctx.lineTo(ax+5,fy); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(ax-5,fy+flH); ctx.lineTo(ax+5,fy+flH); ctx.stroke();
+    ctx.fillStyle='#e74c3c'; ctx.font='9px Cairo'; ctx.textAlign='left';
+    ctx.fillText('3.30م', ax+7, fy+flH/2+4);
+
+    // Level annotations
+    const lvls=['+0.00م','+3.30م','+6.60م'];
+    ctx.fillStyle='#555'; ctx.font='8px Cairo'; ctx.textAlign='right';
+    ctx.fillText(lvls[f], ox-5, fy+flH-3);
+  }
+
+  // Roof slab
+  const roofY=baseY-3*flH;
+  ctx.fillStyle='#6d6d7e'; ctx.fillRect(ox,roofY-WT,secW,WT);
+  // Hatch parapet
+  ctx.fillStyle='#999'; ctx.fillRect(ox-8,roofY-WT-6,secW+16,7);
+
+  // Service room
+  ctx.fillStyle='#d0cbc4';
+  ctx.fillRect(ox+secW*0.18,roofY-2.5*SC,secW*0.64,2.5*SC-WT);
+  ctx.strokeStyle='#aaa'; ctx.lineWidth=0.8;
+  ctx.strokeRect(ox+secW*0.18,roofY-2.5*SC,secW*0.64,2.5*SC-WT);
+  // Water tank
+  ctx.fillStyle='#2980b9';
+  ctx.fillRect(ox+secW/2-15,roofY-2.5*SC-22,30,20);
+  ctx.fillStyle='#fff'; ctx.font='7px Cairo'; ctx.textAlign='center';
+  ctx.fillText('خزان',ox+secW/2,roofY-2.5*SC-8);
+  ctx.fillStyle='#555'; ctx.font='8px Cairo';
+  ctx.fillText('غرفة خدمات',ox+secW/2,roofY-1.2*SC);
+
+  // Foundation
+  ctx.fillStyle='#7f8c8d';
+  ctx.fillRect(ox-12,baseY,WT+12,22);
+  ctx.fillRect(ox+secW-WT,baseY,WT+12,22);
+  if(isAA){ ctx.fillRect(ox+secW/2-8,baseY,16,22); }
+  ctx.fillStyle='#555'; ctx.font='8px Cairo'; ctx.textAlign='center';
+  ctx.fillText('أساسات', ox+secW/2, baseY+30);
+
+  const label = isAA ? 'القطاع العرضي A-A (شمال ↔ جنوب)' : 'القطاع الطولي B-B (يوضح السلم والأسانسير)';
+  ctx.fillStyle='#333'; ctx.font='bold 11px Cairo'; ctx.textAlign='center';
+  ctx.fillText(label, W/2, 22);
+  titleBlock(ctx, isAA?'قطاع A-A العرضي':'قطاع B-B الطولي - سلم + أسانسير', 10, H-28, W-15);
+}
+
+// ===================== APT DETAIL (single unit) =====================
+function drawAptDetail(){
+  const cv=document.getElementById('aptCanvas');
+  const ctx=cv.getContext('2d');
+  const W=cv.width, H=cv.height;
+  ctx.fillStyle='#f8f5ef'; ctx.fillRect(0,0,W,H);
+  gridLines(ctx,W,H);
+
+  const WALL=14, IW=10, SC=28;
+  const ox=70, oy=50;
+  const AW=13*SC, AH=17*SC;
+
+  // Outer walls
+  ctx.fillStyle='#1a1a1a';
+  ctx.fillRect(ox,oy,AW,WALL); // top
+  ctx.fillRect(ox,oy+AH-WALL,AW,WALL); // bottom
+  ctx.fillRect(ox,oy,WALL,AH); // left
+  ctx.fillRect(ox+AW-WALL,oy,WALL,AH); // right
+
+  const ix=ox+WALL, iy=oy+WALL, iw=AW-WALL*2, ih=AH-WALL*2;
+
+  // Zone heights
+  const z1H=3*SC, cor1H=1.2*SC, z2H=5.5*SC, cor2H=1.2*SC;
+  const z3H=ih-z1H-cor1H-z2H-cor2H;
+
+  // --- ZONE 1: ENTRANCE ---
+  const recW=iw*0.62, wcW=iw*0.38;
+  drawRoom(ctx,ix,iy,recW,z1H,'#d4e6f1','ريسبشن','3.5×3م');
+  ctx.fillStyle='#888'; ctx.fillRect(ix+recW,iy,IW,z1H);
+  drawRoom(ctx,ix+recW+IW,iy,wcW-IW,z1H,'#fde8d8','دورة مياه ضيوف','1.5×2م',10);
+
+  // --- CORRIDOR 1 ---
+  const c1y=iy+z1H;
+  ctx.fillStyle='#d5d8dc'; ctx.fillRect(ix,c1y,iw,cor1H);
+  ctx.fillStyle='#555'; ctx.font='bold 9px Cairo'; ctx.textAlign='center';
+  ctx.fillText('◄ طرقة المدخل → المعيشة  (1.20م عرض) ►', ix+iw/2, c1y+cor1H/2+4);
+
+  // --- ZONE 2: LIVING ---
+  const z2y=c1y+cor1H;
+  const kitW=iw*0.38;
+  drawRoom(ctx,ix,z2y,kitW,z2H,'#f5eef8','مطبخ','3×3.5م');
+  ctx.fillStyle='#888'; ctx.fillRect(ix+kitW,z2y,IW,z2H);
+  drawRoom(ctx,ix+kitW+IW,z2y,iw-kitW-IW,z2H,'#fef9e7','صالة معيشة + سفرة','5×5م');
+
+  // --- CORRIDOR 2 ---
+  const c2y=z2y+z2H;
+  ctx.fillStyle='#d5d8dc'; ctx.fillRect(ix,c2y,iw,cor2H);
+  ctx.fillStyle='#555'; ctx.font='bold 9px Cairo'; ctx.textAlign='center';
+  ctx.fillText('◄ طرقة المعيشة → غرف النوم  (1.20م عرض) ►', ix+iw/2, c2y+cor2H/2+4);
+
+  // --- ZONE 3: BEDROOMS ---
+  const z3y=c2y+cor2H;
+  const mBW=iw*0.46, mBH=z3H*0.55;
+  const b23W=iw-mBW-IW;
+
+  drawRoom(ctx,ix,z3y,mBW,mBH,'#d5f5e3','غرفة ماستر','4.5×4م');
+  drawRoom(ctx,ix,z3y+mBH,mBW,z3H-mBH,'#fde8d8','حمام ماستر','2×2.5م',10);
+  ctx.fillStyle='#888'; ctx.fillRect(ix+mBW,z3y,IW,z3H);
+  drawRoom(ctx,ix+mBW+IW,z3y,b23W,z3H*0.5,'#d5f5e3','غرفة نوم 2','3.5×3.5م');
+  ctx.fillStyle='#888'; ctx.fillRect(ix+mBW+IW,z3y+z3H*0.5,b23W,IW);
+  drawRoom(ctx,ix+mBW+IW,z3y+z3H*0.5+IW,b23W,z3H*0.32,'#d5f5e3','غرفة نوم 3','3.5×3م');
+  drawRoom(ctx,ix+mBW+IW,z3y+z3H-1.8*SC,b23W,1.8*SC,'#fde8d8','حمام مشترك','2×2م',9);
+
+  // ---- DOORS (architectural symbols) ----
+  function gapDoor(gx,gy,gw,isHoriz,wallT,pivX,pivY,swA1,swA2,lbl){
+    // clear gap
+    if(isHoriz) ctx.fillStyle='#f8f5ef', ctx.fillRect(gx,gy,gw,wallT+2);
+    else ctx.fillStyle='#f8f5ef', ctx.fillRect(gx,gy,wallT+2,gw);
+    // arc
+    ctx.save();
+    ctx.strokeStyle='#5d4e8a'; ctx.lineWidth=1.8;
+    ctx.fillStyle='rgba(93,78,138,0.13)';
+    ctx.beginPath();
+    ctx.moveTo(pivX,pivY);
+    ctx.arc(pivX,pivY,gw,swA1,swA2);
+    ctx.lineTo(pivX,pivY);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+    // door leaf
+    ctx.beginPath(); ctx.moveTo(pivX,pivY);
+    ctx.lineTo(pivX+gw*Math.cos(swA2), pivY+gw*Math.sin(swA2));
+    ctx.stroke();
+    ctx.restore();
+    if(lbl){
+      ctx.fillStyle='#5d4e8a'; ctx.font='bold 8px Cairo'; ctx.textAlign='center';
+      const lx=isHoriz?gx+gw/2:gx+wallT/2;
+      const ly=isHoriz?gy-5:gy+gw/2;
+      if(!isHoriz){ctx.save();ctx.translate(lx-14,ly);ctx.rotate(-Math.PI/2);ctx.fillText(lbl,0,0);ctx.restore();}
+      else ctx.fillText(lbl,lx,ly);
+    }
+  }
+
+  // Main apt door (top wall - entry from corridor)
+  const apDW=0.9*SC;
+  ctx.fillStyle='#f8f5ef'; ctx.fillRect(ix+recW*0.5, oy, apDW, WALL+2);
+  ctx.save(); ctx.strokeStyle='#c0392b'; ctx.lineWidth=2;
+  ctx.fillStyle='rgba(192,57,43,0.15)';
+  ctx.beginPath(); ctx.moveTo(ix+recW*0.5+apDW, oy+WALL); ctx.arc(ix+recW*0.5+apDW, oy+WALL, apDW, Math.PI, Math.PI*1.5); ctx.lineTo(ix+recW*0.5+apDW,oy+WALL); ctx.closePath();
+  ctx.fill(); ctx.stroke(); ctx.restore();
+  ctx.fillStyle='#c0392b'; ctx.font='bold 8px Cairo'; ctx.textAlign='center';
+  ctx.fillText('باب الشقة 0.90م', ix+recW*0.5+apDW/2, oy-5);
+
+  // WC door
+  gapDoor(ix+recW+IW, iy+0.5*SC, 0.7*SC, true, WALL, ix+recW+IW, iy+0.5*SC+0.7*SC, -Math.PI/2, 0, 'دورة مياه 0.70م');
+
+  // Corridor 1 passage (open doorway - just label)
+  ctx.fillStyle='#888'; ctx.font='9px Cairo'; ctx.textAlign='center';
+
+  // Kitchen door (left outer wall)
+  const kdW=0.8*SC;
+  ctx.fillStyle='#f8f5ef'; ctx.fillRect(ox,z2y+0.5*SC,WALL+2,kdW);
+  ctx.save(); ctx.strokeStyle='#5d4e8a'; ctx.lineWidth=1.5; ctx.fillStyle='rgba(93,78,138,0.12)';
+  ctx.beginPath(); ctx.moveTo(ix,z2y+0.5*SC); ctx.arc(ix,z2y+0.5*SC,kdW,Math.PI,Math.PI*1.5); ctx.lineTo(ix,z2y+0.5*SC); ctx.closePath();
+  ctx.fill(); ctx.stroke(); ctx.restore();
+  ctx.save(); ctx.translate(ox-5, z2y+0.5*SC+kdW/2); ctx.rotate(-Math.PI/2);
+  ctx.fillStyle='#5d4e8a'; ctx.font='bold 8px Cairo'; ctx.textAlign='center'; ctx.fillText('مطبخ 0.80م',0,0); ctx.restore();
+
+  // Living→corridor door
+  gapDoor(ix+iw*0.3, c2y, 0.9*SC, true, IW, ix+iw*0.3, c2y, -Math.PI/2, 0, 'باب 0.90م');
+
+  // Master bedroom door (from corridor)
+  gapDoor(ix+mBW, z3y+0.3*SC, 0.9*SC, false, IW, ix+mBW, z3y+0.3*SC, Math.PI, Math.PI*1.5, 'ماستر 0.90م');
+
+  // Master bath door
+  gapDoor(ix+mBW*0.15, z3y+mBH, 0.7*SC, true, IW, ix+mBW*0.15, z3y+mBH, -Math.PI/2, 0, 'حمام ماستر 0.70م');
+
+  // Bedroom 2 door
+  gapDoor(ix+mBW+IW, z3y+0.3*SC, 0.9*SC, false, IW, ix+mBW+IW+0.9*SC, z3y+0.3*SC, 0, Math.PI/2, 'غرفة 2 0.90م');
+
+  // Bedroom 3 door
+  gapDoor(ix+mBW+IW, z3y+z3H*0.5+IW+0.3*SC, 0.9*SC, false, IW, ix+mBW+IW+0.9*SC, z3y+z3H*0.5+IW+0.3*SC, 0, Math.PI/2, 'غرفة 3 0.90م');
+
+  // Shared bath door
+  gapDoor(ix+mBW+IW+b23W*0.2, z3y+z3H-1.8*SC, 0.7*SC, true, IW, ix+mBW+IW+b23W*0.2+0.7*SC, z3y+z3H-1.8*SC, Math.PI, Math.PI*1.5, 'حمام 0.70م');
+
+  // ---- WINDOWS ----
+  function aptWin(wx,wy,ww,isHoriz,lbl){
+    if(isHoriz){
+      ctx.fillStyle='#f8f5ef'; ctx.fillRect(wx,wy,ww,WALL+2);
+      ctx.fillStyle='rgba(135,195,235,0.5)'; ctx.fillRect(wx,wy,ww,WALL);
+      ctx.strokeStyle='#1a7abf'; ctx.lineWidth=1.5;
+      ctx.strokeRect(wx,wy,ww,WALL);
+      ctx.beginPath(); ctx.moveTo(wx+ww/3,wy); ctx.lineTo(wx+ww/3,wy+WALL); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(wx+2*ww/3,wy); ctx.lineTo(wx+2*ww/3,wy+WALL); ctx.stroke();
+      ctx.fillStyle='#1a7abf'; ctx.font='bold 8px Cairo'; ctx.textAlign='center';
+      ctx.fillText(lbl, wx+ww/2, wy-5);
+    } else {
+      ctx.fillStyle='#f8f5ef'; ctx.fillRect(wx,wy,WALL+2,ww);
+      ctx.fillStyle='rgba(135,195,235,0.5)'; ctx.fillRect(wx,wy,WALL,ww);
+      ctx.strokeStyle='#1a7abf'; ctx.lineWidth=1.5;
+      ctx.strokeRect(wx,wy,WALL,ww);
+      ctx.beginPath(); ctx.moveTo(wx,wy+ww/3); ctx.lineTo(wx+WALL,wy+ww/3); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(wx,wy+2*ww/3); ctx.lineTo(wx+WALL,wy+2*ww/3); ctx.stroke();
+      ctx.fillStyle='#1a7abf'; ctx.font='bold 8px Cairo'; ctx.textAlign='center';
+      ctx.save(); ctx.translate(wx-8, wy+ww/2); ctx.rotate(-Math.PI/2);
+      ctx.fillText(lbl,0,0); ctx.restore();
+    }
+  }
+
+  // Living room window (top wall - شارع)
+  aptWin(ix+kitW+IW+0.5*SC, oy, 1.6*SC, true, 'شباك معيشة 1.60م');
+  // Another living window
+  aptWin(ix+kitW+IW+2.5*SC, oy, 1.2*SC, true, 'شباك معيشة 1.20م');
+
+  // Kitchen window (left wall on manwar)
+  aptWin(ox, z2y+z2H*0.3, 0.8*SC, false, 'شباك مطبخ 0.80م');
+
+  // Master bedroom window (back wall)
+  aptWin(ix+mBW*0.15, oy+AH-WALL, 1.2*SC, true, 'شباك ماستر 1.20م');
+  // WC window manwar
+  aptWin(ox, iy+z1H*0.6, 0.6*SC, false, 'شباك WC 0.60م');
+  // Bedroom 2 window (back)
+  aptWin(ix+mBW+IW+0.3*SC, oy+AH-WALL, 1.2*SC, true, 'شباك غرفة 2 1.20م');
+  // Bedroom 3 window (back)
+  aptWin(ix+mBW+IW+0.3*SC, oy+AH-WALL-1.2*SC-WALL, 1.2*SC, true, 'شباك غرفة 3');
+  // Master bath window (manwar)
+  aptWin(ox, z3y+z3H*0.7, 0.6*SC, false, 'شباك حمام 0.60م');
+
+  // Balcony front (dashed)
+  ctx.strokeStyle='#888'; ctx.lineWidth=1.5; ctx.setLineDash([5,3]);
+  ctx.strokeRect(ix+iw*0.25, oy-1.2*SC, iw*0.5, 1.2*SC);
+  ctx.setLineDash([]);
+  ctx.fillStyle='#dfe6e9'; ctx.fillRect(ix+iw*0.25,oy-1.2*SC,iw*0.5,1.2*SC);
+  ctx.fillStyle='#888'; ctx.font='9px Cairo'; ctx.textAlign='center';
+  ctx.fillText('شرفة أمامية (بلكونة)', ix+iw*0.5, oy-0.5*SC+4);
+  // sliding door to balcony
+  ctx.fillStyle='rgba(127,179,211,0.4)';
+  ctx.fillRect(ix+iw*0.3, oy, iw*0.3, WALL);
+  ctx.strokeStyle='#1a7abf'; ctx.lineWidth=1.5; ctx.strokeRect(ix+iw*0.3,oy,iw*0.3,WALL);
+
+  // Back balcony
+  ctx.strokeStyle='#888'; ctx.lineWidth=1.5; ctx.setLineDash([5,3]);
+  ctx.strokeRect(ix, oy+AH-WALL, iw*0.5, 1.2*SC);
+  ctx.setLineDash([]);
+  ctx.fillStyle='#dfe6e9'; ctx.fillRect(ix,oy+AH-WALL,iw*0.5,1.2*SC);
+  ctx.fillStyle='#888'; ctx.font='9px Cairo'; ctx.textAlign='center';
+  ctx.fillText('بلكونة خلفية', ix+iw*0.25, oy+AH+0.6*SC+4);
+
+  // Zone color bands on right
+  const bandX=ox+AW+8;
+  [[iy,z1H,'#d4e6f1','Z1 مدخل'],[iy+z1H+cor1H,z2H,'#fef9e7','Z2 معيشة'],[z3y,z3H,'#eafaf1','Z3 نوم']].forEach(([sy,sh,cl,lb])=>{
+    ctx.fillStyle=cl; ctx.fillRect(bandX,sy,18,sh);
+    ctx.strokeStyle='#ccc'; ctx.lineWidth=0.5; ctx.strokeRect(bandX,sy,18,sh);
+    ctx.save(); ctx.translate(bandX+9,sy+sh/2); ctx.rotate(-Math.PI/2);
+    ctx.fillStyle='#333'; ctx.font='bold 9px Cairo'; ctx.textAlign='center';
+    ctx.fillText(lb,0,0); ctx.restore();
+  });
+
+  // Dimension lines
+  ctx.strokeStyle='#555'; ctx.lineWidth=0.8; ctx.setLineDash([4,3]);
+  ctx.beginPath(); ctx.moveTo(ox,oy-30); ctx.lineTo(ox+AW,oy-30); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(ox,oy-35); ctx.lineTo(ox,oy-25); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(ox+AW,oy-35); ctx.lineTo(ox+AW,oy-25); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle='#333'; ctx.font='11px Cairo'; ctx.textAlign='center';
+  ctx.fillText('13.00م', ox+AW/2, oy-33);
+  ctx.setLineDash([4,3]);
+  ctx.beginPath(); ctx.moveTo(ox-28,oy); ctx.lineTo(ox-28,oy+AH); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(ox-33,oy); ctx.lineTo(ox-23,oy); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(ox-33,oy+AH); ctx.lineTo(ox-23,oy+AH); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.save(); ctx.translate(ox-40,oy+AH/2); ctx.rotate(-Math.PI/2);
+  ctx.fillStyle='#333'; ctx.font='11px Cairo'; ctx.textAlign='center'; ctx.fillText('17.00م',0,0); ctx.restore();
+
+  drawArrowNorth(ctx, W-45, H-80);
+  ctx.fillStyle='#555'; ctx.font='10px Cairo'; ctx.textAlign='right';
+  ctx.fillText('مقياس 1:75 | رمز الباب: قوس | رمز الشباك: ثلاثة خطوط متوازية | الأسانسير: × ', W-15, H-10);
+  titleBlock(ctx,'نموذج الشقة التفصيلي - أبواب وشبابيك وممرات - مقياس 1:75',10,H-30,W-20);
+}
+
+// ===================== TAB CONTROL =====================
+let drawn={};
+function showTab(id,btn){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  if(!drawn[id]){
+    drawn[id]=true;
+    const m={
+      siteplan: ()=>drawSitePlan(),
+      ground: ()=>drawFloorPlan('groundCanvas','الدور الأرضي','#c0392b',true),
+      first: ()=>drawFloorPlan('firstCanvas','الدور الأول','#2980b9',false),
+      second: ()=>drawFloorPlan('secondCanvas','الدور الثاني','#27ae60',false),
+      facade: ()=>drawFacade(),
+      section: ()=>{ drawSection('sectionAACanvas',true); drawSection('sectionBBCanvas',false); },
+      'apt-layout': ()=>drawAptDetail(),
+    };
+    if(m[id]) m[id]();
+  }
+}
+// Draw initial
+drawSitePlan(); drawn['siteplan']=true;
+</script>
+</body>
+</html>
